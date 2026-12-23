@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPM Textil | Pedidos de ropa</title>
+
+<style>
+:root {
+  --bg: #F5F9FA;
+  --white: #FFFFFF;
+  --text: #252D35;
+  --muted: #687783;
+  --upm-blue: #00549F;
+  --upm-dark: #003B71;
+  --border: #DCE7EF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+header {
+  background: var(--upm-blue);
+  color: white;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  letter-spacing: 3px;
+  font-size: 32px;
+}
+
+header p {
+  margin: 7px 0 0;
+  color: #E5F1FA;
+  font-size: 15px;
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 28px 18px;
+}
+
+.section-title {
+  margin-bottom: 15px;
+}
+
+.section-title h2 {
+  margin-bottom: 3px;
+  font-size: 21px;
+  color: var(--upm-dark);
+}
+
+.section-title p {
+  color: var(--muted);
+  margin-top: 0;
+  font-size: 14px;
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px;
+  margin-bottom: 22px;
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 15px;
+}
+
+.product {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 15px;
+  text-align: center;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.product:hover {
+  transform: translateY(-3px);
+  border-color: var(--upm-blue);
+}
+
+.product-icon {
+  font-size: 42px;
+  text-align: center;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.product h3 {
+  margin: 7px 0 12px;
+  font-size: 16px;
+  color: var(--upm-dark);
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: bold;
+  background: var(--upm-blue);
+  color: white;
+}
+
+button:hover {
+  background: var(--upm-dark);
+}
+
+button.secondary {
+  background: #E4EEF7;
+  color: var(--upm-blue);
+}
+
+button.secondary:hover {
+  background: #D2E2F0;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #D5E0E8;
+  border-radius: 6px;
+  font: inherit;
+  background: white;
+  color: var(--text);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #8BB9DF;
+  border-color: var(--upm-blue);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.message {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 6px;
+  display: none;
+  background: #E5F1FA;
+  color: var(--upm-dark);
+}
+
+.message.error {
+  display: block;
+  background: #F9EAEA;
+  color: #8C3333;
+}
+
+.message.success {
+  display: block;
+}
+
+.orders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.orders-header h2 {
+  margin: 0;
+}
+
+.order {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background: white;
+}
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.order-id {
+  font-family: monospace;
+  font-weight: bold;
+  color: var(--upm-blue);
+}
+
+.order-info {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.pending {
+  background: #FFF1D6;
+  color: #956500;
+}
+
+.preparing {
+  background: #E5EFFF;
+  color: #285D9C;
+}
+
+.delivered {
+  background: #E1F3E5;
+  color: #317243;
+}
+
+.order-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.order-actions select {
+  max-width: 190px;
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 25px;
+}
+
+footer {
+  text-align: center;
+  padding: 22px;
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  background: white;
+}
+
+@media(max-width: 600px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: auto;
+  }
+
+  header h1 {
+    font-size: 27px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>UPM TEXTIL</h1>
+  <p>Página web de pedidos de ropa de la UPM</p>
+</header>
+
+<main class="container">
+
+  <!-- CATÁLOGO -->
+  <section class="panel">
+    <div class="section-title">
+      <h2>Catálogo de prendas</h2>
+      <p>Selecciona una prenda para añadirla a tu pedido.</p>
+    </div>
+
+    <div class="catalog" id="catalog"></div>
+  </section>
+
+  <!-- CREAR PEDIDO -->
+  <section class="panel" id="new-order">
+    <div class="section-title">
+      <h2>Crear nuevo pedido</h2>
+      <p>Introduce los datos necesarios para registrar el pedido.</p>
+    </div>
+
+    <form class="form" id="order-form">
+
+      <label>
+        Nombre del cliente
+        <input id="customer" type="text"
+               placeholder="Nombre completo" required>
+      </label>
+
+      <label>
+        Prenda
+        <select id="garment" required>
+          <option value="">Selecciona una prenda</option>
+        </select>
+      </label>
+
+      <label>
+        Talla
+        <select id="size" required>
+          <option value="">Selecciona una talla</option>
+          <option>XS</option>
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+          <option>XXL</option>
+        </select>
+      </label>
+
+      <label>
+        Cantidad
+        <input id="quantity" type="number"
+               min="1" max="100" value="1" required>
+      </label>
+
+      <label class="full">
+        Observaciones
+        <textarea id="notes" rows="2"
+                  placeholder="Observaciones adicionales (opcional)"></textarea>
+      </label>
+
+      <div class="full">
+        <button type="submit">Crear pedido</button>
+      </div>
+
+    </form>
+
+    <div id="result" class="message" aria-live="polite"></div>
+  </section>
+
+  <!-- CONSULTAR PEDIDOS -->
+  <section class="panel">
+    <div class="orders-header">
+      <div class="section-title">
+        <h2>Pedidos registrados</h2>
+        <p>Consulta y actualiza el estado de los pedidos.</p>
+      </div>
+
+      <span id="order-count">0 pedidos</span>
+    </div>
+
+    <label style="margin-bottom:15px">
+      Buscar pedido o cliente
+      <input id="search" type="search"
+             placeholder="Introduce un ID o nombre...">
+    </label>
+
+    <div id="orders-list">
+      <div class="empty">Todavía no hay pedidos registrados.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  UPM TEXTIL · Universidad Politécnica de Madrid
+</footer>
+
+<script>
+const STORAGE_KEY = "threads_orders";
+
+const PRODUCTS = [
+  {name: "Camiseta", icon: "👕", price: 6.99},
+  {name: "Pantalones", icon: "👖", price: 14.98},
+  {name: "Gorra", icon: "🧢", price: 4.99},
+  {name: "Calcetines", icon: "🧦", price: 3.00},
+  {name: "Vestido", icon: "👗", price: 24.95},
+  {name: "Abrigo", icon: "🧥", price: 19.99}
+];
+
+const STATUSES = [
+  "Pendiente",
+  "En preparación",
+  "Entregado"
+];
+
+function loadOrders() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveOrders(orders) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+}
+
+function generateId() {
+  const date = new Date();
+  const day = date.toISOString().slice(0, 10).replaceAll("-", "");
+  const random = Math.random().toString(36)
+    .substring(2, 7).toUpperCase();
+
+  return `UPM-${day}-${random}`;
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function formatDate(timestamp) {
+  return new Date(timestamp).toLocaleString("es-ES");
+}
+
+// Mostrar catálogo y cargar selector
+function renderCatalog() {
+  const catalog = document.getElementById("catalog");
+  const select = document.getElementById("garment");
+
+  PRODUCTS.forEach(product => {
+    const card = document.createElement("article");
+    card.className = "product";
+
+    card.innerHTML = `
+      <span class="product-icon">${product.icon}</span>
+      <h3>${escapeHTML(product.name)}</h3>
+      <p style="font-size: 13px; color: #687783; margin: 0 0 12px;">
+        ${product.price.toFixed(2).replace(".", ",")} €/ud.
+      </p>
+      <button class="secondary" type="button"
+        data-product="${escapeHTML(product.name)}">
+        Seleccionar
+      </button>
+    `;
+
+    catalog.appendChild(card);
+
+    const option = document.createElement("option");
+    option.value = product.name;
+    option.textContent = product.name;
+    select.appendChild(option);
+  });
+
+  catalog.addEventListener("click", event => {
+    const button = event.target.closest("[data-product]");
+    if (!button) return;
+
+    select.value = button.dataset.product;
+
+    document.getElementById("new-order")
+      .scrollIntoView({behavior: "smooth"});
+
+    document.getElementById("size").focus();
+  });
+}
+
+// Mostrar mensaje
+function showMessage(message, type) {
+  const result = document.getElementById("result");
+
+  result.className = "message " + type;
+  result.textContent = message;
+}
+
+// Crear pedido
+document.getElementById("order-form")
+  .addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    const customer = document.getElementById("customer")
+      .value.trim();
+
+    const garment = document.getElementById("garment").value;
+    const size = document.getElementById("size").value;
+    const quantity = Number(document.getElementById("quantity").value);
+    const notes = document.getElementById("notes").value.trim();
+
+    if (!customer || !garment || !size ||
+        !Number.isInteger(quantity) || quantity < 1 ||
+        quantity > 100) {
+      showMessage("Comprueba los datos del formulario.", "error");
+      return;
+    }
+
+    const order = {
+      id: generateId(),
+      customer,
+      garment,
+      size,
+      quantity,
+      notes,
+      status: "Pendiente",
+      createdAt: Date.now()
+    };
+
+    const orders = loadOrders();
+    orders.unshift(order);
+    saveOrders(orders);
+
+    showMessage(
+      `Pedido creado correctamente. Identificador del pedido: ${order.id}`,
+      "success"
+    );
+
+    event.target.reset();
+
+    renderOrders();
+  });
+
+// Clase CSS para cada estado
+function statusClass(status) {
+  if (status === "Entregado") return "delivered";
+  if (status === "En preparación") return "preparing";
+  return "pending";
+}
+
+// Mostrar pedidos
+function renderOrders() {
+  const container = document.getElementById("orders-list");
+  const search = document.getElementById("search")
+    .value.trim().toLowerCase();
+
+  const orders = loadOrders();
+
+  document.getElementById("order-count").textContent =
+    `${orders.length} pedido${orders.length === 1 ? "" : "s"}`;
+
+  const filtered = orders.filter(order =>
+    order.id.toLowerCase().includes(search) ||
+    order.customer.toLowerCase().includes(search)
+  );
+
+  if (filtered.length === 0) {
+    container.innerHTML =
+      '<div class="empty">No se han encontrado pedidos.</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(order => `
+    <article class="order">
+
+      <div class="order-top">
+        <span class="order-id">${escapeHTML(order.id)}</span>
+
+        <span class="status ${statusClass(order.status)}">
+          ${escapeHTML(order.status)}
+        </span>
+      </div>
+
+      <p>
+        <strong>${escapeHTML(order.customer)}</strong>
+      </p>
+
+      <div class="order-info">
+        Prenda: ${escapeHTML(order.garment)} |
+        Talla: ${escapeHTML(order.size)} |
+        Cantidad: ${order.quantity}
+      </div>
+
+      <div class="order-info">
+        Fecha: ${formatDate(order.createdAt)}
+      </div>
+
+      ${order.notes ? `
+        <div class="order-info">
+          Observaciones: ${escapeHTML(order.notes)}
+        </div>
+      ` : ""}
+
+      <div class="order-actions">
+        <label style="display:flex; align-items:center;
+                      gap:8px; flex-direction:row">
+          Estado:
+          <select data-status="${escapeHTML(order.id)}">
+            ${STATUSES.map(status => `
+              <option value="${status}"
+                ${status === order.status ? "selected" : ""}>
+                ${status}
+              </option>
+            `).join("")}
+          </select>
+        </label>
+      </div>
+
+    </article>
+  `).join("");
+}
+
+// Actualizar estado de un pedido
+document.getElementById("orders-list")
+  .addEventListener("change", event => {
+
+    const id = event.target.dataset.status;
+    if (!id) return;
+
+    const orders = loadOrders();
+    const order = orders.find(item => item.id === id);
+
+    if (!order) return;
+
+    if (!STATUSES.includes(event.target.value)) return;
+
+    order.status = event.target.value;
+
+    saveOrders(orders);
+    renderOrders();
+  });
+
+// Buscar pedidos
+document.getElementById("search")
+  .addEventListener("input", renderOrders);
+
+// Inicializar aplicación
+document.addEventListener("DOMContentLoaded", () => {
+  renderCatalog();
+  renderOrders();
+});
+</script>
+
+</body>
+</html>
